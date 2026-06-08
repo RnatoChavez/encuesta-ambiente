@@ -39,6 +39,33 @@
     }
     header h1 { font-size: 20px; font-weight: 800; line-height: 1.3; }
     header p { font-size: 13px; opacity: 0.85; margin-top: 6px; }
+    .counter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 10px;
+      padding: 10px 16px;
+    }
+    .counter-nums { font-size: 22px; font-weight: 900; }
+    .counter-label { font-size: 12px; opacity: 0.9; line-height: 1.3; }
+    .counter-progress {
+      width: 100%;
+      height: 6px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 3px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .counter-fill {
+      height: 6px;
+      background: #fff;
+      border-radius: 3px;
+      transition: width 0.6s ease;
+      width: 0%;
+    }
 
     /* Cards */
     .card {
@@ -332,6 +359,16 @@
     <div class="badge">📋 Grupo 6 · Medicina 2026-I</div>
     <h1>Condiciones del Ambiente de Estudio en Casa</h1>
     <p>Encuesta anónima · 5 minutos · Universidad</p>
+    <div class="counter-bar">
+      <div>
+        <div class="counter-nums"><span id="count-num">—</span> <span style="font-size:14px;font-weight:500;">/ 72</span></div>
+        <div class="counter-label">respuestas recibidas</div>
+      </div>
+      <div style="flex:1;">
+        <div class="counter-progress"><div class="counter-fill" id="count-fill"></div></div>
+        <div style="font-size:11px; opacity:0.8; margin-top:4px; text-align:right;" id="count-pct">—%</div>
+      </div>
+    </div>
   </header>
 
   <div class="aviso">
@@ -533,7 +570,25 @@
 </div>
 
 <script>
-  const WEBHOOK = 'https://script.google.com/macros/s/AKfycbzRl-LSR2N-IW_ljbrwg6XxIl099D3kJ-uJaKc5G1u0t8YzPr4NlfORUsFreo-mHDQdeQ/exec';
+  const WEBHOOK = 'https://script.google.com/macros/s/AKfycbwMoidNqP_7QiLcKeTJZK1VgFGw6wcYiZs6RgYlYBocNFxnzH6NkOZa63UNfS1rKLYTyw/exec';
+  const META = 72;
+
+  function updateCounter(n) {
+    document.getElementById('count-num').textContent = n;
+    const pct = Math.min(100, Math.round((n / META) * 100));
+    document.getElementById('count-fill').style.width = pct + '%';
+    document.getElementById('count-pct').textContent = pct + '%';
+  }
+
+  function loadCounter() {
+    window._counterCb = function(n) { updateCounter(n); };
+    const s = document.createElement('script');
+    s.src = WEBHOOK + '?action=count&cb=_counterCb';
+    s.onerror = function() { document.getElementById('count-num').textContent = '?'; };
+    document.head.appendChild(s);
+  }
+
+  loadCounter();
 
   // Score en vivo
   function calcScore() {
