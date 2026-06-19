@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Encuesta — Ambiente de Estudio</title>
+  <title>Encuesta â Ambiente de Estudio</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -228,7 +228,7 @@
     .escala-opt:nth-child(4) input:checked + label { border-color: #e53e3e; background: #fff5f5; }
     .escala-opt:nth-child(4) input:checked + label .num { color: #c53030; }
 
-    /* Dimensión header */
+    /* DimensiÃ³n header */
     .dim-header {
       display: flex;
       align-items: center;
@@ -316,7 +316,7 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Confirmación */
+    /* ConfirmaciÃ³n */
     .confirm-card {
       background: #f0fff4;
       border: 2px solid #68d391;
@@ -346,6 +346,43 @@
       margin-bottom: 16px;
     }
 
+    /* Apps Script box */
+    .gas-box {
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.07), 0 4px 12px rgba(0,0,0,0.05);
+      margin-top: 20px;
+    }
+    .gas-box .gas-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1a56a0;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .gas-box .gas-desc {
+      font-size: 12px;
+      color: #4a5568;
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+    .gas-box pre {
+      background: #1e2d3d;
+      color: #a8d8a8;
+      padding: 16px;
+      border-radius: 10px;
+      font-size: 11px;
+      overflow-x: auto;
+      line-height: 1.6;
+      white-space: pre;
+      font-family: 'Courier New', monospace;
+    }
+
     @media (max-width: 400px) {
       .row2 { grid-template-columns: 1fr; }
       .escala-opt label .desc { font-size: 9px; }
@@ -356,23 +393,23 @@
 <div class="container">
 
   <header>
-    <div class="badge">📋 Grupo 6 · Medicina 2026-I</div>
+    <div class="badge">ð Grupo 6 Â· Medicina 2026-I</div>
     <h1>Condiciones del Ambiente de Estudio en Casa</h1>
-    <p>Encuesta anónima · 5 minutos · Universidad</p>
+    <p>Encuesta anÃ³nima Â· 5 minutos Â· Universidad</p>
     <div class="counter-bar">
       <div>
-        <div class="counter-nums"><span id="count-num">—</span> <span style="font-size:14px;font-weight:500;">/ 72</span></div>
+        <div class="counter-nums"><span id="count-num">â</span> <span style="font-size:14px;font-weight:500;">/ 72</span></div>
         <div class="counter-label">respuestas recibidas</div>
       </div>
       <div style="flex:1;">
         <div class="counter-progress"><div class="counter-fill" id="count-fill"></div></div>
-        <div style="font-size:11px; opacity:0.8; margin-top:4px; text-align:right;" id="count-pct">—%</div>
+        <div style="font-size:11px; opacity:0.8; margin-top:4px; text-align:right;" id="count-pct">â%</div>
       </div>
     </div>
   </header>
 
   <div class="aviso">
-    ℹ️ Tus respuestas son <strong>anónimas</strong> y solo se usarán con fines académicos para el trabajo de investigación del grupo.
+    â¹ï¸ Tus respuestas son <strong>anÃ³nimas</strong> y solo se usarÃ¡n con fines acadÃ©micos para el trabajo de investigaciÃ³n del grupo.
   </div>
 
   <form id="form">
@@ -383,12 +420,12 @@
 
       <div class="form-group">
         <label class="field-label">Nombre completo <span class="req">*</span></label>
-        <input type="text" id="nombre" placeholder="Ej: María García López" required>
+        <input type="text" id="nombre" placeholder="Ej: MarÃ­a GarcÃ­a LÃ³pez" required>
       </div>
 
       <div class="row2">
         <div class="form-group">
-          <label class="field-label">Código <span class="req">*</span></label>
+          <label class="field-label">CÃ³digo <span class="req">*</span></label>
           <input type="text" id="codigo" placeholder="Ej: 2024001" required>
         </div>
         <div class="form-group">
@@ -402,11 +439,11 @@
         <div class="radio-group">
           <div class="radio-opt">
             <input type="radio" name="sexo" id="masc" value="Masculino">
-            <label for="masc">♂ Masculino</label>
+            <label for="masc">â Masculino</label>
           </div>
           <div class="radio-opt">
             <input type="radio" name="sexo" id="fem" value="Femenino">
-            <label for="fem">♀ Femenino</label>
+            <label for="fem">â Femenino</label>
           </div>
           <div class="radio-opt">
             <input type="radio" name="sexo" id="otro" value="Otro">
@@ -416,23 +453,23 @@
       </div>
     </div>
 
-    <!-- INSTRUCCIÓN -->
+    <!-- INSTRUCCIÃN -->
     <div class="card" style="background:#f7fafc; border: 1.5px solid #e2e8f0; box-shadow:none;">
       <p style="font-size:13px; color:#4a5568; line-height:1.6;">
-        <strong>Instrucciones:</strong> Para cada pregunta, marca con qué frecuencia ocurre esa situación en tu ambiente de estudio en casa.<br><br>
-        <strong>0 = Nunca &nbsp;·&nbsp; 1 = A veces &nbsp;·&nbsp; 2 = Frecuentemente &nbsp;·&nbsp; 3 = Siempre</strong>
+        <strong>Instrucciones:</strong> Para cada pregunta, marca con quÃ© frecuencia ocurre esa situaciÃ³n en tu ambiente de estudio en casa.<br><br>
+        <strong>0 = Nunca &nbsp;Â·&nbsp; 1 = A veces &nbsp;Â·&nbsp; 2 = Frecuentemente &nbsp;Â·&nbsp; 3 = Siempre</strong>
       </p>
     </div>
 
-    <!-- DIMENSIÓN 1: RUIDO -->
+    <!-- DIMENSIÃN 1: RUIDO -->
     <div class="card">
       <div class="dim-header">
-        <span class="dim-icon">🔊</span>
-        <span class="dim-name">Dimensión 1 — Ruido</span>
+        <span class="dim-icon">ð</span>
+        <span class="dim-name">DimensiÃ³n 1 â Ruido</span>
       </div>
 
       <div class="pregunta">
-        <div class="pregunta-texto"><span class="pregunta-num">1</span>¿El ruido del entorno (familia, vecinos, tráfico) interrumpe tu concentración mientras estudias?</div>
+        <div class="pregunta-texto"><span class="pregunta-num">1</span>Â¿El ruido del entorno (familia, vecinos, trÃ¡fico) interrumpe tu concentraciÃ³n mientras estudias?</div>
         <div class="escala" id="p1">
           <div class="escala-opt"><input type="radio" name="p1" id="p1_0" value="0" required><label for="p1_0"><span class="num">0</span><span class="desc">Nunca</span></label></div>
           <div class="escala-opt"><input type="radio" name="p1" id="p1_1" value="1"><label for="p1_1"><span class="num">1</span><span class="desc">A veces</span></label></div>
@@ -442,7 +479,7 @@
       </div>
 
       <div class="pregunta">
-        <div class="pregunta-texto"><span class="pregunta-num">2</span>¿Sientes que el ruido ambiente te obliga a hacer pausas o releer el contenido?</div>
+        <div class="pregunta-texto"><span class="pregunta-num">2</span>Â¿Sientes que el ruido ambiente te obliga a hacer pausas o releer el contenido?</div>
         <div class="escala" id="p2">
           <div class="escala-opt"><input type="radio" name="p2" id="p2_0" value="0" required><label for="p2_0"><span class="num">0</span><span class="desc">Nunca</span></label></div>
           <div class="escala-opt"><input type="radio" name="p2" id="p2_1" value="1"><label for="p2_1"><span class="num">1</span><span class="desc">A veces</span></label></div>
@@ -452,15 +489,15 @@
       </div>
     </div>
 
-    <!-- DIMENSIÓN 2: VENTILACIÓN -->
+    <!-- DIMENSIÃN 2: VENTILACIÃN -->
     <div class="card">
       <div class="dim-header">
-        <span class="dim-icon">💨</span>
-        <span class="dim-name">Dimensión 2 — Ventilación</span>
+        <span class="dim-icon">ð¨</span>
+        <span class="dim-name">DimensiÃ³n 2 â VentilaciÃ³n</span>
       </div>
 
       <div class="pregunta">
-        <div class="pregunta-texto"><span class="pregunta-num">3</span>¿Tu espacio de estudio se siente sofocante, con calor excesivo o mal ventilado?</div>
+        <div class="pregunta-texto"><span class="pregunta-num">3</span>Â¿Tu espacio de estudio se siente sofocante, con calor excesivo o mal ventilado?</div>
         <div class="escala" id="p3">
           <div class="escala-opt"><input type="radio" name="p3" id="p3_0" value="0" required><label for="p3_0"><span class="num">0</span><span class="desc">Nunca</span></label></div>
           <div class="escala-opt"><input type="radio" name="p3" id="p3_1" value="1"><label for="p3_1"><span class="num">1</span><span class="desc">A veces</span></label></div>
@@ -470,7 +507,7 @@
       </div>
 
       <div class="pregunta">
-        <div class="pregunta-texto"><span class="pregunta-num">4</span>¿La temperatura o ventilación del lugar te genera malestar físico (sudor, somnolencia, dolor de cabeza)?</div>
+        <div class="pregunta-texto"><span class="pregunta-num">4</span>Â¿La temperatura o ventilaciÃ³n del lugar te genera malestar fÃ­sico (sudor, somnolencia, dolor de cabeza)?</div>
         <div class="escala" id="p4">
           <div class="escala-opt"><input type="radio" name="p4" id="p4_0" value="0" required><label for="p4_0"><span class="num">0</span><span class="desc">Nunca</span></label></div>
           <div class="escala-opt"><input type="radio" name="p4" id="p4_1" value="1"><label for="p4_1"><span class="num">1</span><span class="desc">A veces</span></label></div>
@@ -480,15 +517,15 @@
       </div>
     </div>
 
-    <!-- DIMENSIÓN 3: ESPACIO PROPIO -->
+    <!-- DIMENSIÃN 3: ESPACIO PROPIO -->
     <div class="card">
       <div class="dim-header">
-        <span class="dim-icon">🪑</span>
-        <span class="dim-name">Dimensión 3 — Espacio propio</span>
+        <span class="dim-icon">ðª</span>
+        <span class="dim-name">DimensiÃ³n 3 â Espacio propio</span>
       </div>
 
       <div class="pregunta">
-        <div class="pregunta-texto"><span class="pregunta-num">5</span>¿Compartes tu espacio de estudio con otras personas que te interrumpen o generan distracción?</div>
+        <div class="pregunta-texto"><span class="pregunta-num">5</span>Â¿Compartes tu espacio de estudio con otras personas que te interrumpen o generan distracciÃ³n?</div>
         <div class="escala" id="p5">
           <div class="escala-opt"><input type="radio" name="p5" id="p5_0" value="0" required><label for="p5_0"><span class="num">0</span><span class="desc">Nunca</span></label></div>
           <div class="escala-opt"><input type="radio" name="p5" id="p5_1" value="1"><label for="p5_1"><span class="num">1</span><span class="desc">A veces</span></label></div>
@@ -498,7 +535,7 @@
       </div>
 
       <div class="pregunta">
-        <div class="pregunta-texto"><span class="pregunta-num">6</span>¿Tu espacio de estudio está desordenado, con objetos ajenos al estudio que te distraen?</div>
+        <div class="pregunta-texto"><span class="pregunta-num">6</span>Â¿Tu espacio de estudio estÃ¡ desordenado, con objetos ajenos al estudio que te distraen?</div>
         <div class="escala" id="p6">
           <div class="escala-opt"><input type="radio" name="p6" id="p6_0" value="0" required><label for="p6_0"><span class="num">0</span><span class="desc">Nunca</span></label></div>
           <div class="escala-opt"><input type="radio" name="p6" id="p6_1" value="1"><label for="p6_1"><span class="num">1</span><span class="desc">A veces</span></label></div>
@@ -508,15 +545,15 @@
       </div>
     </div>
 
-    <!-- DIMENSIÓN 4: ILUMINACIÓN -->
+    <!-- DIMENSIÃN 4: ILUMINACIÃN -->
     <div class="card">
       <div class="dim-header">
-        <span class="dim-icon">💡</span>
-        <span class="dim-name">Dimensión 4 — Iluminación</span>
+        <span class="dim-icon">ð¡</span>
+        <span class="dim-name">DimensiÃ³n 4 â IluminaciÃ³n</span>
       </div>
 
       <div class="pregunta">
-        <div class="pregunta-texto"><span class="pregunta-num">7</span>¿La iluminación natural de tu espacio de estudio es insuficiente para leer o trabajar con comodidad?</div>
+        <div class="pregunta-texto"><span class="pregunta-num">7</span>Â¿La iluminaciÃ³n natural de tu espacio de estudio es insuficiente para leer o trabajar con comodidad?</div>
         <div class="escala" id="p7">
           <div class="escala-opt"><input type="radio" name="p7" id="p7_0" value="0" required><label for="p7_0"><span class="num">0</span><span class="desc">Nunca</span></label></div>
           <div class="escala-opt"><input type="radio" name="p7" id="p7_1" value="1"><label for="p7_1"><span class="num">1</span><span class="desc">A veces</span></label></div>
@@ -526,7 +563,7 @@
       </div>
 
       <div class="pregunta">
-        <div class="pregunta-texto"><span class="pregunta-num">8</span>¿La iluminación artificial causa molestia visual (deslumbramiento, parpadeo, sombras) al estudiar?</div>
+        <div class="pregunta-texto"><span class="pregunta-num">8</span>Â¿La iluminaciÃ³n artificial causa molestia visual (deslumbramiento, parpadeo, sombras) al estudiar?</div>
         <div class="escala" id="p8">
           <div class="escala-opt"><input type="radio" name="p8" id="p8_0" value="0" required><label for="p8_0"><span class="num">0</span><span class="desc">Nunca</span></label></div>
           <div class="escala-opt"><input type="radio" name="p8" id="p8_1" value="1"><label for="p8_1"><span class="num">1</span><span class="desc">A veces</span></label></div>
@@ -538,15 +575,15 @@
 
     <!-- PREGUNTA ADICIONAL -->
     <div class="card">
-      <div class="section-title"><span class="dot"></span>Percepción académica</div>
+      <div class="section-title"><span class="dot"></span>PercepciÃ³n acadÃ©mica</div>
       <div class="form-group">
         <label class="field-label" style="font-size:13px; text-transform:none; letter-spacing:0; color:#2d3748; font-weight:600; margin-bottom:12px; display:block;">
-          ¿Crees que las condiciones de tu ambiente de estudio en casa afectan tu rendimiento académico?
+          Â¿Crees que las condiciones de tu ambiente de estudio en casa afectan tu rendimiento acadÃ©mico?
         </label>
         <div class="chips-3">
-          <div class="chip3"><input type="radio" name="percepcion" id="per-si" value="Sí" required><label for="per-si">✅ Sí</label></div>
-          <div class="chip3"><input type="radio" name="percepcion" id="per-av" value="A veces"><label for="per-av">🤔 A veces</label></div>
-          <div class="chip3"><input type="radio" name="percepcion" id="per-no" value="No"><label for="per-no">❌ No</label></div>
+          <div class="chip3"><input type="radio" name="percepcion" id="per-si" value="SÃ­" required><label for="per-si">â SÃ­</label></div>
+          <div class="chip3"><input type="radio" name="percepcion" id="per-av" value="A veces"><label for="per-av">ð¤ A veces</label></div>
+          <div class="chip3"><input type="radio" name="percepcion" id="per-no" value="No"><label for="per-no">â No</label></div>
         </div>
       </div>
     </div>
@@ -555,7 +592,7 @@
     <div id="score-banner">
       <div class="score-num" id="score-num">0</div>
       <div class="score-info">
-        <div class="score-label" id="score-label">—</div>
+        <div class="score-label" id="score-label">â</div>
         <div class="score-sub" id="score-sub">Puntaje sobre 24</div>
         <div class="score-bar-wrap"><div class="score-bar" id="score-bar" style="width:0%;background:#68d391;"></div></div>
       </div>
@@ -566,6 +603,17 @@
   </form>
 
   <div id="confirmacion" style="display:none;"></div>
+
+  <!-- âââ APPS SCRIPT âââââââââââââââââââââââââââââââââââââââââââââââââââââââââ -->
+  <div class="gas-box">
+    <div class="gas-title">âï¸ CÃ³digo Google Apps Script</div>
+    <p class="gas-desc">
+      Copia este cÃ³digo en <strong>script.google.com</strong> â Nuevo proyecto â
+      <strong>Desplegar como Web App</strong> (Ejecutar como: <em>Yo</em>, Acceso: <em>Cualquier persona</em>).<br>
+      Luego reemplaza la constante <code style="background:#f0f4f8;padding:1px 6px;border-radius:4px;font-size:11px;">WEBHOOK</code> en el HTML con la URL generada.
+    </p>
+    <pre id="gas-code"></pre>
+  </div>
 
 </div>
 
@@ -603,7 +651,7 @@
 
     banner.style.display = 'flex';
     document.getElementById('score-num').textContent = total;
-    document.getElementById('score-sub').textContent = `Puntaje sobre 24 · ${filled} de 8 preguntas respondidas`;
+    document.getElementById('score-sub').textContent = `Puntaje sobre 24 Â· ${filled} de 8 preguntas respondidas`;
 
     let label, cls, barColor;
     if (total <= 8)       { label = 'Ambiente Adecuado';              cls = 'banner-adecuado';   barColor = '#48bb78'; }
@@ -628,14 +676,13 @@
   document.getElementById('form').addEventListener('submit', async function(e) {
     e.preventDefault();
 
-    // Validar preguntas
     for (let i = 1; i <= 8; i++) {
       if (!document.querySelector(`input[name="p${i}"]:checked`)) {
         alert(`Por favor responde la pregunta ${i}.`); return;
       }
     }
     if (!document.querySelector('input[name="percepcion"]:checked')) {
-      alert('Por favor responde la pregunta de percepción académica.'); return;
+      alert('Por favor responde la pregunta de percepciÃ³n acadÃ©mica.'); return;
     }
 
     const p = (n) => parseInt(document.querySelector(`input[name="p${n}"]:checked`).value);
@@ -679,7 +726,6 @@
       setTimeout(resolve, 5000);
     });
 
-    // Confirmación
     document.getElementById('form').style.display = 'none';
     document.getElementById('score-banner').style.display = 'none';
 
@@ -691,16 +737,59 @@
     const conf = document.getElementById('confirmacion');
     conf.innerHTML = `
       <div class="confirm-card" style="background:${confColor}; border-color:${confBorder};">
-        <span class="big-icon">✅</span>
-        <h2 style="color:${confTextColor};">¡Gracias por tu respuesta!</h2>
-        <p>Tu encuesta fue registrada correctamente.<br>Los datos serán usados exclusivamente para el trabajo de investigación del <strong>Grupo 6 — Medicina 2026-I</strong>.</p>
+        <span class="big-icon">â</span>
+        <h2 style="color:${confTextColor};">Â¡Gracias por tu respuesta!</h2>
+        <p>Tu encuesta fue registrada correctamente.<br>Los datos serÃ¡n usados exclusivamente para el trabajo de investigaciÃ³n del <strong>Grupo 6 â Medicina 2026-I</strong>.</p>
         <span class="confirm-score" style="background:${confColor}; border:2px solid ${confBorder}; color:${confTextColor};">
-          Puntaje: ${total}/24 · ${clasificacion}
+          Puntaje: ${total}/24 Â· ${clasificacion}
         </span>
       </div>`;
     conf.style.display = 'block';
     conf.scrollIntoView({ behavior: 'smooth' });
   });
+
+  // Apps Script code display
+  document.getElementById('gas-code').textContent =
+`// Pega este cÃ³digo en script.google.com â Nuevo proyecto
+// Despliega como Web App (Ejecutar como: Yo Â· Acceso: Cualquier persona)
+
+function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("Respuestas") || ss.insertSheet("Respuestas");
+  var action = e.parameter.action;
+
+  // Contador de respuestas (para la barra del encabezado)
+  if (action === "count") {
+    var count = Math.max(0, sheet.getLastRow() - 1);
+    var cb = e.parameter.cb || "callback";
+    return ContentService
+      .createTextOutput(cb + "(" + count + ")")
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+
+  // Guardar respuesta
+  var headers = [
+    "fecha","nombre","codigo","edad","sexo",
+    "p1","p2","p3","p4","p5","p6","p7","p8",
+    "dim_ruido","dim_ventilacion","dim_espacio","dim_iluminacion",
+    "total","clasificacion","percepcion"
+  ];
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(headers);
+    sheet.getRange(1,1,1,headers.length)
+         .setFontWeight("bold")
+         .setBackground("#1a56a0")
+         .setFontColor("#ffffff");
+  }
+
+  var row = headers.map(function(h) { return e.parameter[h] || ""; });
+  sheet.appendRow(row);
+
+  return ContentService
+    .createTextOutput("OK")
+    .setMimeType(ContentService.MimeType.TEXT);
+}`;
 </script>
 </body>
 </html>
